@@ -12,7 +12,7 @@ jobs:
       matrix:
         compiler: [g++, clang++]
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Install zlib (live reference for the DEFLATE tests)
         run: sudo apt-get install -y zlib1g-dev
       - name: Build (release and sanitizers)
