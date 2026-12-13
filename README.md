@@ -137,6 +137,18 @@ macro, PDF actions, a 20 MiB zip bomb, traversal names, an Equation Editor objec
 injection-style import table), but the payloads only start `calc.exe` or point at
 `example.com`.
 
+## Download
+
+Each [release](https://github.com/aitanibadova-commits/filescope/releases) has prebuilt static
+binaries, so no compiler or runtime is needed:
+
+- **Linux x86-64:** `filescope-<version>-linux-x86_64.tar.gz`
+- **Windows x86-64:** `filescope-<version>-windows-x86_64.zip`
+
+Both are built by [a workflow](.github/workflows/release.yml) from the tagged source. The Windows
+binary is smoke-tested on a Windows runner before it is attached. Compare each download with
+`SHA256SUMS`.
+
 ## Build
 
 ```sh
