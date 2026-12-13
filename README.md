@@ -12,6 +12,8 @@ one pass, with every parser written from scratch for hostile input.
 ![dependencies](https://img.shields.io/badge/dependencies-none-success)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
+<img src="docs/demo.gif" width="820" alt="filescope unpacking a ZIP with an encoded PowerShell command">
+
 </div>
 
 ---
