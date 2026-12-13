@@ -1,0 +1,7 @@
+Attribute VB_Name = "ThisDocument"
+Sub AutoOpen()
+    ' harmless demonstration of an auto-run macro: starts the calculator
+    Dim app As String
+    app = Chr(99) & Chr(97) & Chr(108) & Chr(99) & ".exe"
+    Shell app, vbNormalFocus
+End Sub

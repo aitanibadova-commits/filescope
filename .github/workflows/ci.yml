@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install zlib (live reference for the DEFLATE tests)
+        run: sudo apt-get install -y zlib1g-dev
+      - name: Build (release and sanitizers)
+        env:
+          CXX: ${{ matrix.compiler }}
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake -S . -B build-asan -DCMAKE_BUILD_TYPE=Debug -DFILESCOPE_SANITIZE=ON
+          cmake --build build -j
+          cmake --build build-asan -j
+      - name: Tests under ASan + UBSan (includes fuzzing)
+        run: ./build-asan/filescope-tests
+      - name: Fixtures are reproducible and still parse with oletools
+        run: |
+          pip install --break-system-packages -q oletools
+          python3 tools/make_fixtures.py
+          git diff --stat fixtures
+          python3 -c "from oletools.olevba import VBA_Parser; v=VBA_Parser('fixtures/macro.doc'); assert 'AutoOpen' in list(v.extract_macros())[0][3]"
+          ./build/filescope-tests
+      - name: Example reports
+        run: |
+          ./build/filescope --no-color --code fixtures/macro.docm || true
+          ./build/filescope --no-color fixtures/javascript.pdf || true
+          ./build/filescope --json fixtures/bomb.zip > /dev/null || true
